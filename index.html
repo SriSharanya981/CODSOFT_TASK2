@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grade Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #7651d5;
+}
+
+p {
+    text-align: center;
+    color: #555;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #7651d5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5e3cbb;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f4f0ff;
+    border-radius: 10px;
+    display: none;
+    line-height: 1.8;
+}
+
+#reset {
+    background: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Grade Calculator</h1>
+<p>Enter your marks for five subjects.</p>
+
+<label>Subject 1</label>
+<input type="number" class="marks" placeholder="Enter marks (0-100)">
+
+<label>Subject 2</label>
+<input type="number" class="marks" placeholder="Enter marks (0-100)">
+
+<label>Subject 3</label>
+<input type="number" class="marks" placeholder="Enter marks (0-100)">
+
+<label>Subject 4</label>
+<input type="number" class="marks" placeholder="Enter marks (0-100)">
+
+<label>Subject 5</label>
+<input type="number" class="marks" placeholder="Enter marks (0-100)">
+
+<button onclick="calculateGrade()">Calculate Grade</button>
+<button id="reset" onclick="resetCalculator()">Reset</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function calculateGrade() {
+
+    const inputs = document.querySelectorAll(".marks");
+    let total = 0;
+
+    for (let input of inputs) {
+        if (input.value === "") {
+            alert("Please enter marks for all subjects.");
+            return;
+        }
+
+        let mark = Number(input.value);
+
+        if (!Number.isInteger(mark) || mark < 0 || mark > 100) {
+            alert("Enter valid marks between 0 and 100.");
+            return;
+        }
+
+        total += mark;
+    }
+
+    let average = total / inputs.length;
+    let percentage = average;
+    let grade;
+
+    if (average >= 90) {
+        grade = "A+";
+    } else if (average >= 80) {
+        grade = "A";
+    } else if (average >= 70) {
+        grade = "B";
+    } else if (average >= 60) {
+        grade = "C";
+    } else if (average >= 50) {
+        grade = "D";
+    } else {
+        grade = "F";
+    }
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").innerHTML =
+        "<h3>Result</h3>" +
+        "Total Marks: " + total + " / 500<br>" +
+        "Average: " + average.toFixed(2) + "<br>" +
+        "Percentage: " + percentage.toFixed(2) + "%<br>" +
+        "<b>Grade: " + grade + "</b>";
+}
+
+function resetCalculator() {
+    document.querySelectorAll(".marks").forEach(input => {
+        input.value = "";
+    });
+
+    document.getElementById("result").style.display = "none";
+}
+</script>
+
+</body>
+</html>
